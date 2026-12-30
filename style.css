@@ -84,3 +84,83 @@ section {
 h1 {
     margin-bottom: 15px;
 }
+
+.container {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#display {
+    font-size: clamp(25px, 6vw, 50px);
+    font-weight: bold;
+    color: #222;
+    margin: 25px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#start {
+    background: #28a745;
+}
+
+#pause {
+    background: #e67e22;
+}
+
+#reset {
+    background: #dc3545;
+}
+
+#lap {
+    background: #007bff;
+}
+
+button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+h2 {
+    margin-top: 25px;
+    color: #333;
+}
+
+#laps {
+    list-style: none;
+    margin-top: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#laps li {
+    background: #f1f1f1;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
