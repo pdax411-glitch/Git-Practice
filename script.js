@@ -1,7 +1,14 @@
 const navbar = document.getElementById("navbar");
 const display = document.getElementById("display");
 const laps = document.getElementById("laps");
+const board = document.getElementById("board");
+const statusText = document.getElementById("status");
+const restart = document.getElementById("restart");
+const mode = document.getElementById("mode");
 
+let cells = Array(9).fill("");
+let currentPlayer = "X";
+let gameOver = false;
 let interval = null;
 let elapsedTime = 0;
 let startTime = 0;
@@ -31,6 +38,75 @@ function formatTime(time) {
         String(ms).padStart(3, "0")
     );
   };
+
+function makeMove(index) {
+    cells[index] = currentPlayer;
+
+    const cell = board.children[index];
+    cell.textContent = currentPlayer;
+    cell.classList.add(currentPlayer.toLowerCase());
+    cell.disabled = true;
+
+    if (checkWinner()) {
+        gameOver = true;
+        statusText.textContent = `Player ${currentPlayer} Wins!`;
+        return;
+    }
+
+    if (!cells.includes("")) {
+        gameOver = true;
+        statusText.textContent = "Game Draw!";
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusText.textContent = `Player ${currentPlayer}'s Turn`;
+}
+
+function checkWinner() {
+    for (const pattern of winningPatterns) {
+        const [a, b, c] = pattern;
+
+        if (
+            cells[a] !== "" &&
+            cells[a] === cells[b] &&
+            cells[a] === cells[c]
+        ) {
+            pattern.forEach(index => {
+                board.children[index].classList.add("winner");
+            });
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function aiMove() {
+    const available = [];
+
+    cells.forEach((value, index) => {
+        if (value === "") available.push(index);
+    });
+
+    if (available.length === 0) return;
+
+    const randomIndex = Math.floor(
+        Math.random() * available.length
+    );
+
+    makeMove(available[randomIndex]);
+}
+
+function resetGame() {
+    cells = Array(9).fill("");
+    currentPlayer = "X";
+    gameOver = false;
+    statusText.textContent = "Player X's Turn";
+    createBoard();
+}
+
 
 // Start stopwatch
 document.getElementById("start").onclick = function () {
@@ -80,3 +156,8 @@ document.getElementById("lap").onclick = function () {
 
     laps.appendChild(li);
 };  
+
+restart.addEventListener("click", resetGame);
+mode.addEventListener("change", resetGame);
+
+createBoard();
